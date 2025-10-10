@@ -21,9 +21,12 @@ public class UserRegistrationService {
         if (registrationRepository.existsByUsername(user.getUsername())){
             throw new UsernameAlreadyExistsException("Username already exists");
         }
-
         user.setPassword(encoder.encode(user.getPassword()));
         user.setConfirmPassword(encoder.encode(user.getConfirmPassword()));
         registrationRepository.save(user);
+    }
+
+    public Users findByUsername(String username) {
+        return registrationRepository.findByUsername(username);
     }
 }

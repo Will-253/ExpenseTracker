@@ -7,10 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/api/auth")
@@ -54,8 +51,8 @@ public class UserRegistrationController {
             return "register";
         } catch (Exception e) {
             model.addAttribute("errorMessage", "An error occurred during registration");
+            return "register";
         }
-
 
         model.addAttribute("successMessage", "Registration Successful");
 
@@ -63,20 +60,12 @@ public class UserRegistrationController {
     }
 
     @GetMapping("/login")
-    public String loginForm(Model model){
-        model.addAttribute("user", new Users());
+    public String loginForm(@RequestParam(value = "error", required = false) String error, Model model) {
+        if (error != null) {
+            model.addAttribute("errorMessage", "Invalid username or password");
+        } else {
+            model.addAttribute("successMessage", "Login Successful");
+        }
         return "login";
     }
-
-    @PostMapping("/login")
-    public String loginUser(@Valid @ModelAttribute("user") Users user, BindingResult result, Model model) {
-        if(result.hasErrors()){
-            model.addAttribute("errorMessage", "Please fill all the fields");
-            return "login";
-        }
-
-        return "redirect:/";
-    }
-
-
 }

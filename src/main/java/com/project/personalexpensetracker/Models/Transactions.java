@@ -8,10 +8,17 @@ public class Transactions {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+
     private String description;
+
     private Double amount;
-    private String type;
-    private String category;
+
+    @Enumerated(EnumType.STRING)
+    private Type type;
+
+    @Enumerated(EnumType.STRING)
+    private Category category;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "userId")
     private Users user;
@@ -20,12 +27,11 @@ public class Transactions {
 
     }
 
-    public Transactions(String description, Double amount, String type, String category, Users user) {
+    public Transactions(String description, Double amount, Type type, Category category) {
         this.description = description;
         this.amount = amount;
         this.type = type;
         this.category = category;
-        this.user = user;
     }
 
     public Double getAmount() {
@@ -52,19 +58,19 @@ public class Transactions {
         this.description = description;
     }
 
-    public String getType() {
+    public Type getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(Type type) {
         this.type = type;
     }
 
-    public String getCategory() {
+    public Category getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public void setCategory(Category category) {
         this.category = category;
     }
 
